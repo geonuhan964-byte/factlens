@@ -21,12 +21,11 @@ interface CoverPageProps {
   isScanning: boolean;
 }
 
-const COVER_IMAGE_PATH =
-  "/src/assets/images/factlens_academic_cover_1795494254554.jpg";
-const ANNOTATION_IMAGE_PATH =
-  "/src/assets/images/factlens_source_annotation_1796050203123.jpg";
-const CITATION_IMAGE_PATH =
-  "/src/assets/images/factlens_citation_desk_1796050202920.jpg";
+const BASE_URL = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+
+const COVER_IMAGE_PATH = `${BASE_URL}src/assets/images/factlens_academic_cover_1795494254554.jpg`;
+const ANNOTATION_IMAGE_PATH = `${BASE_URL}src/assets/images/factlens_source_annotation_1796050203123.jpg`;
+const CITATION_IMAGE_PATH = `${BASE_URL}src/assets/images/factlens_citation_desk_1796050202920.jpg`;
 
 const PAGE_DIRECTORY: Array<{
   num: string;
