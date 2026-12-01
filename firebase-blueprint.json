@@ -1,0 +1,207 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated FactLens user profile stored under owner-restricted users collection.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 254
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "email", "createdAt", "updatedAt"]
+    },
+    "SavedCitation": {
+      "title": "SavedCitation",
+      "description": "User-saved formatted academic citation entry.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "style": {
+          "type": "string",
+          "enum": ["APA", "MLA", "Footnote", "KCI"],
+          "maxLength": 20
+        },
+        "formatted": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "inText": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "style", "formatted", "inText", "title", "createdAt"]
+    },
+    "VerificationRecord": {
+      "title": "VerificationRecord",
+      "description": "Saved cross-check verification summary for a user's academic draft.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["strict", "logical"],
+          "maxLength": 20
+        },
+        "score": {
+          "type": "number"
+        },
+        "sentenceCount": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "title", "mode", "score", "sentenceCount", "createdAt"]
+    },
+    "CustomMaterial": {
+      "title": "CustomMaterial",
+      "description": "User-uploaded or directly entered primary source document and metadata.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "author": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 200
+        },
+        "year": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "publisherOrJournal": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 300
+        },
+        "pages": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80
+        },
+        "docType": {
+          "type": "string",
+          "enum": ["journal", "book", "web"],
+          "maxLength": 20
+        },
+        "volumeIssue": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80
+        },
+        "doiOrUrl": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500
+        },
+        "sourceText": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 50000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "author",
+        "year",
+        "publisherOrJournal",
+        "pages",
+        "docType",
+        "volumeIssue",
+        "doiOrUrl",
+        "sourceText",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only private user profile document."
+    },
+    "/users/{userId}/citations/{citationId}": {
+      "schema": { "$ref": "#/entities/SavedCitation" },
+      "description": "User's saved academic bibliography items."
+    },
+    "/users/{userId}/verifications/{verificationId}": {
+      "schema": { "$ref": "#/entities/VerificationRecord" },
+      "description": "User's saved fact-check verification summaries."
+    },
+    "/users/{userId}/materials/{materialId}": {
+      "schema": { "$ref": "#/entities/CustomMaterial" },
+      "description": "User's saved primary source materials and bibliographic metadata."
+    }
+  }
+}

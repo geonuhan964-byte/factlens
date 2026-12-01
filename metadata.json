@@ -1,0 +1,6 @@
+{
+  "name": "FactLens - AI 학술 문서 크로스체크",
+  "description": "대학생을 위한 1차 문헌 대조 및 AI 할루시네이션 실시간 검증 워크스페이스",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
